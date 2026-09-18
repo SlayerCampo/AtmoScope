@@ -89,6 +89,7 @@ function GlobeView() {
   const [showPlanetMenu, setShowPlanetMenu] = useState(false)
   const [isFlashing, setIsFlashing] = useState(false)
   const [countries, setCountries] = useState<CountryCollection>({
+    type: 'FeatureCollection',
     features: [],
   })
 
@@ -129,7 +130,7 @@ function GlobeView() {
     }
     const globeMesh = scene
       ? (scene.children.find(
-          (child) => child.type === 'Mesh' || child.name === 'globe',
+          (child: THREE.Object3D) => child.type === 'Mesh' || child.name === 'globe',
         ) as THREE.Mesh | undefined)
       : undefined
 
@@ -140,7 +141,7 @@ function GlobeView() {
       globeMesh.scale.set(planetData.scale, planetData.scale, planetData.scale)
 
       // Manage Rings
-      const existingRing = globeMesh.children.find((c) => c.name === 'planetRing')
+      const existingRing = globeMesh.children.find((c: THREE.Object3D) => c.name === 'planetRing')
       if (existingRing) {
         globeMesh.remove(existingRing)
         if (existingRing instanceof THREE.Mesh) {
