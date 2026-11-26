@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "AtmoScope PostgreSQL 16 (Docker)",
+      "Group": "AtmoScope",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "atmoscope_db",
+      "Username": "atmoscope",
+      "SSLMode": "prefer"
+    }
+  }
+}

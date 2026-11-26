@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 .env.local
+.env
+database/etl/cache/
+INFORME_ARANA_Y_ARQUITECTURA_ATMOSCOPE.md
+AUDITORIA_Y_ARQUITECTURA_FASE3.md
+BasesDeDatosClase/
 
 # Editor directories and files
 .vscode/*

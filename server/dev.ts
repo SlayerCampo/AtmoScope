@@ -1,0 +1,15 @@
+import { serve } from '@hono/node-server'
+import { app } from './app.js'
+
+const port = Number(process.env.API_PORT || 3001)
+
+serve(
+  {
+    fetch: app.fetch,
+    hostname: '127.0.0.1',
+    port,
+  },
+  (info) => {
+    console.log(`[AtmoScope API] Escuchando en http://${info.address}:${info.port}`)
+  },
+)
