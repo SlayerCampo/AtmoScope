@@ -116,14 +116,14 @@ erDiagram
     }
 
     MEDICION_PAIS {
-        char codigo_pais PK_FK
-        smallint id_indicador PK_FK
+        char codigo_pais PK,FK
+        smallint id_indicador PK,FK
         smallint anio PK
         decimal valor
     }
 
     MEDICION_GLOBAL {
-        smallint id_indicador PK_FK
+        smallint id_indicador PK,FK
         smallint anio PK
         decimal valor
     }
@@ -148,8 +148,8 @@ erDiagram
     }
 
     USUARIO_ESTACION {
-        int id_usuario PK_FK
-        varchar id_estacion PK_FK
+        int id_usuario PK,FK
+        varchar id_estacion PK,FK
         timestamptz fecha_agregado
         boolean notificaciones_activas
     }
